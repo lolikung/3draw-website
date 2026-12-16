@@ -234,6 +234,7 @@ const PRODUCTS=[
   photo:true}
 ];
 const SHIP={'7-11 超商取貨':60,'全家超商取貨':60,'萊爾富超商取貨':60,'宅配到府':100};
+const FREE_CVS=1000; /* 商品小計滿千，超商取貨免運 */
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSd9ef5aIYYFSX_Ep3VI_OoOcug-R0FADtJUtC6mepOvHj9BqA/formResponse';
 const LINE='https://line.me/R/ti/p/@437yimwg';
 /* 轉帳帳號：上線前換成你的帳號 */
@@ -270,7 +271,7 @@ function home(){
   <div><b>全品項預購</b><p>付款與線稿確認後，約 5–10 個工作天寄出。</p></div>
   <div><b>線稿先確認</b><p>照片客製會先給你看線稿，可免費修改 2 次。</p></div>
   <div><b>全額轉帳</b><p>送出訂單後畫面直接顯示金額與轉帳帳號，付款後開始製作。</p></div>
-  <div><b>運費</b><p>超商取貨 NT$60，宅配到府 NT$100。</p></div>
+  <div><b>運費</b><p>超商取貨 NT$60，滿 NT$1,000 免運；宅配到府 NT$100。</p></div>
  </div><p class="note"><a href="#guide">看完整訂購須知</a></p></div></section>`;
  renderGrid();
 }
@@ -325,6 +326,7 @@ function product(p){
 }
 
 const cartTotal=()=>cart.reduce((a,i)=>a+P(i.pid).price(i.o)*i.qty,0);
+const shipFee=k=>k!=='宅配到府'&&cartTotal()>=FREE_CVS?0:SHIP[k];
 function cartView(){
  if(!cart.length){V.innerHTML=`<section class="band"><div class="wrap cart"><div class="head"><h2>購物車</h2></div><p class="empty">購物車是空的。</p><a class="btn" href="#shop">去逛逛</a></div></section>`;return}
  V.innerHTML=`<section class="band"><div class="wrap cart"><div class="head"><h2>購物車</h2></div>
@@ -336,7 +338,7 @@ function cartView(){
     <label class="f"><span>LINE ID</span><input type="text" name="line"></label>
     <label class="f"><span>Email</span><input type="email" name="email" autocomplete="email"></label></fieldset>
    <fieldset><legend>寄送方式 <b class="req">*</b></legend>
-    <div class="opts two">${Object.entries(SHIP).map(([k,v])=>`<label class="opt"><input type="radio" name="ship" value="${k}"><span>${k.replace('超商取貨',' 取貨')}<small>運費 ${money(v)}</small></span></label>`).join('')}</div>
+    <div class="opts two">${Object.entries(SHIP).map(([k,v])=>`<label class="opt"><input type="radio" name="ship" value="${k}"><span>${k.replace('超商取貨',' 取貨')}<small>運費 ${money(v)}${k!=='宅配到府'?'・滿 NT$1,000 免運':''}</small></span></label>`).join('')}</div>
     <label class="f" id="cvsf" hidden style="margin-top:14px"><span>取貨門市名稱＋店號 <b class="req">*</b></span><input type="text" name="cvs" placeholder="例：台北府前門市 123456"></label>
     <label class="f" id="homef" hidden style="margin-top:14px"><span>收件地址（含郵遞區號） <b class="req">*</b></span><input type="text" name="addr" autocomplete="street-address"></label>
     <label class="f" style="margin-top:14px"><span>收件人姓名與手機（與訂購人相同可留空）</span><input type="text" name="recv"></label>
@@ -350,8 +352,8 @@ function cartView(){
  const co=document.getElementById('co');
  const draw=()=>{
   document.getElementById('lines').innerHTML=cart.map((i,n)=>{const p=P(i.pid),u=p.price(i.o);return `<div class="line"><a class="ph" href="#product-${p.id}">${p.preview?p.preview(i.o):pic(p.imgs[0],p.name)}</a><div><b>${esc(p.name)}</b><p>${esc(optText(p,i.o))}</p><div class="qty" style="margin-top:8px"><button type="button" data-n="${n}" data-d="-1" aria-label="減少">−</button><span>${i.qty}</span><button type="button" data-n="${n}" data-d="1" aria-label="增加">＋</button></div></div><div class="r"><b>${money(u*i.qty)}</b><br><button class="rm" type="button" data-rm="${n}">移除</button></div></div>`}).join('');
-  const s=co.querySelector('[name=ship]:checked'),fee=s?SHIP[s.value]:0;
-  document.getElementById('tot').innerHTML=`<div><span>商品小計</span><span>${money(cartTotal())}</span></div><div><span>運費</span><span>${s?money(fee):'選擇寄送方式後計算'}</span></div><div class="all"><span>合計</span><span>${money(cartTotal()+fee)}</span></div>`;
+  const s=co.querySelector('[name=ship]:checked'),fee=s?shipFee(s.value):0;
+  document.getElementById('tot').innerHTML=`<div><span>商品小計</span><span>${money(cartTotal())}</span></div><div><span>運費</span><span>${s?(fee?money(fee):'免運（滿 NT$1,000）'):(cartTotal()>=FREE_CVS?'超商取貨免運':'選擇寄送方式後計算')}</span></div><div class="all"><span>合計</span><span>${money(cartTotal()+fee)}</span></div>`;
   V.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const it=cart[b.dataset.n];it.qty=Math.max(1,it.qty+ +b.dataset.d);save();draw()});
   V.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.rm,1);save();cart.length?draw():cartView()});
  };
@@ -368,7 +370,7 @@ function submit(co){
  if(!co.elements.ack.checked)miss.push('預購須知確認');
  if(miss.length){err.textContent='請完成：'+miss.join('、');return}
  const d=new Date(),no='SD'+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
- const fee=SHIP[ship.value],total=cartTotal()+fee;
+ const fee=shipFee(ship.value),total=cartTotal()+fee;
  const lines=pid=>cart.filter(i=>i.pid===pid).map(i=>{const p=P(i.pid);return `${optText(p,i.o)}｜數量 ${i.qty}｜${money(p.price(i.o)*i.qty)}`}).join('\n');
  const all=cart.map(i=>{const p=P(i.pid);return `${p.name}（${optText(p,i.o)}）× ${i.qty} = ${money(p.price(i.o)*i.qty)}`}).join('；');
  const fields=[['entry.891548940',v('name')],['entry.1078943896',v('phone')],['entry.1408569768',v('line')],['entry.2069560452',v('email')],
@@ -410,7 +412,7 @@ function guide(){
  </ol>
  <div style="margin-top:40px">
   <details><summary>照片畫質不夠高可以嗎？</summary><p>手機拍的照片通常就夠用，人物輪廓清楚、不要太暗或太糊最好；若照片不適合，我們會在 LINE 上先跟你討論。</p></details>
-  <details><summary>運費多少？</summary><p>7-11、全家、萊爾富超商取貨 NT$60，宅配到府 NT$100。</p></details>
+  <details><summary>運費多少？</summary><p>7-11、全家、萊爾富超商取貨 NT$60，商品滿 NT$1,000 超商取貨免運；宅配到府 NT$100。</p></details>
   <details><summary>底座可以刻幾個字？</summary><p>目前只能刻英文字母與數字（含空格與符號）：大尺寸 20 字、中尺寸 15 字、小尺寸 10 字。這是保守估計，實際可刻幾字要看照片比例與底座大小。想多刻幾個字，請在結帳「備註」寫下完整想刻的字，再私訊 LINE@ 確認；能不能增加要依作品大小決定，無法保證一定可以。</p></details>
   <details><summary>付款方式？</summary><p>只接受全額轉帳，付款完成後才開始繪圖與製作。</p></details>
  </div></div></section>`;
