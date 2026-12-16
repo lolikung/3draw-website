@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3Draws 三滴印象｜3D 列印客製紀念物</title>
+<meta name="claude:search" content="3Draws 三滴印象的 3D 列印客製紀念物線上商店。首頁是商品列表與依場景挑選，點進商品頁選擇尺寸與刻字後加入購物車，再到購物車填寫寄送資料完成預購。米白底、明體標題、陶土橘按鈕的溫潤日系風格。">
+<meta name="description" content="3Draws 三滴印象｜把最珍貴的合影，變成觸手可及的立體紀念。照片客製線條人像、客製車牌，全品項預購製作 5–10 個工作天。">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, quiet, gift-like; a small shop, not a manual
+   IDEA: a gallery shop — each product is a framed piece you can take home
+   PICTURE: the real family piece on a home table, then product cards on paper
+   COLOUR and TYPE: oat paper, charcoal ink, terracotta CTA, sage support; Noto Serif TC titles, Noto Sans TC body
+   LAYOUT: shop home (hero, scenes, product grid) → product page (gallery + options) → cart and checkout in one column */
+:root{color-scheme:light dark;
+--bg:light-dark(#FAF8F5,#1f1c19);--bg2:light-dark(#F2EFE9,#28241f);--card:light-dark(#fffdf9,#2e2924);
+--ink:light-dark(#2C2C2C,#ece6dd);--soft:light-dark(#6b645c,#b5ab9e);--line:light-dark(#e3ddd3,#3d3730);
+--terra:light-dark(#B5693F,#d88a5f);--terra2:light-dark(#9c5631,#e59c73);--sage:light-dark(#7F907A,#9fb099);--milk:light-dark(#C9AE8E,#a88d6d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif TC","Songti TC",serif;font-weight:600;line-height:1.25;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto}
+.band{padding:clamp(44px,6vw,88px) max(5vw,18px)}.alt{background:var(--bg2)}
+.lead{color:var(--soft);max-width:36em;margin-top:12px}
+.head{margin-bottom:clamp(24px,4vw,40px)}.head.c{text-align:center}.head.c .lead{margin-inline:auto}
+nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,18px)}
+.logo{font-family:"Noto Serif TC",serif;font-size:20px;letter-spacing:.06em;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.mark{height:44px;width:auto;flex:none;mix-blend-mode:multiply}.flogo{width:220px;max-width:70%;height:auto;margin:0 auto 4px;display:block;mix-blend-mode:multiply}footer .mark{width:52px;height:52px;margin:0 auto 8px;display:block}
+.links{display:flex;gap:20px;font-size:15px;color:var(--soft)}.links a{text-decoration:none}.links a:hover{color:var(--ink)}
+.cartbtn{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-size:15px}
+.cartbtn svg{width:20px;height:20px}.badge{background:var(--terra);color:#fff;border-radius:999px;font-size:12px;min-width:20px;height:20px;display:inline-grid;place-items:center;padding:0 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--terra);color:#fff;text-decoration:none;font-weight:500;border:0;font:inherit;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--terra2)}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.ghost:hover{border-color:var(--ink)}
+.btn:disabled{opacity:.6;cursor:wait}
+:is(.btn,input,textarea,summary,.chip,a,button):focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,64px);align-items:center}
+.tag{display:inline-block;font-size:14px;color:var(--terra);border:1px solid currentColor;border-radius:999px;padding:2px 14px;margin-bottom:18px}
+.frame{background:var(--card);border-radius:6px;box-shadow:0 1px 0 var(--line),0 24px 48px -28px rgba(60,40,20,.35);overflow:hidden;position:relative}
+.frame img,.frame svg{display:block;width:100%;height:auto}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip svg{width:26px;height:26px}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(20px,3vw,36px)}
+.pcard{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.pcard:hover{transform:translateY(-3px);box-shadow:0 18px 36px -24px rgba(60,40,20,.4)}
+.pcard .ph{aspect-ratio:4/5;background:var(--bg2);display:grid;place-items:center;overflow:hidden}.pcard .ph img{width:100%;height:100%;object-fit:cover}.pcard .ph svg{width:72%}
+.pcard .tx{padding:22px 26px 26px}.pcard h3{font-size:clamp(22px,2.4vw,26px);letter-spacing:.04em}.kick{font-family:"Noto Serif TC",serif;font-style:italic;font-size:13px!important;letter-spacing:.14em;color:var(--terra)!important;margin:0 0 6px!important;text-transform:uppercase}
+.pf{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.pf .price{margin:0;font-size:20px}.go{font-size:15px;color:var(--ink)}.pcard:hover .go{color:var(--terra)}.pcard p{color:var(--soft);font-size:14px;margin-top:4px}
+.price{font-family:"Noto Serif TC",serif;color:var(--terra);font-size:18px;margin-top:8px}
+.stags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.stags span{font-size:13px;color:var(--soft);background:var(--bg2);border-radius:999px;padding:1px 10px}
+.empty{color:var(--soft);padding:24px 0}
+.notes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.notes div{background:var(--card);padding:20px}.notes b{font-family:"Noto Serif TC",serif;font-weight:600;display:block;margin-bottom:4px}.notes p{color:var(--soft);font-size:15px}
+.gifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.gifts{align-items:start}.gifts .frame img{width:100%;height:auto}.gifts figcaption{text-align:center;margin-top:10px;font-family:"Noto Serif TC",serif}
+.note{font-size:13px;color:var(--soft);margin-top:16px;text-align:center}
+.crumb{font-size:14px;color:var(--soft);margin-bottom:18px}.crumb a{text-decoration:none}
+.pd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:start}
+.gal .main{display:grid;place-items:center;background:var(--bg2)}.gal .main img{width:100%;height:auto;max-height:80vh;object-fit:contain}.gal .main svg{width:100%;display:block}
+.thumbs{display:flex;gap:10px;margin-top:12px;overflow-x:auto}
+.thumbs button{flex:none;width:76px;height:76px;border-radius:6px;border:2px solid transparent;padding:0;overflow:hidden;background:var(--bg2);cursor:pointer}
+.thumbs button[aria-pressed=true]{border-color:var(--terra)}.thumbs img{width:100%;height:100%;object-fit:cover;display:block}.thumbs svg{width:80%}
+.pd h1{font-size:clamp(28px,3.6vw,38px)}.pd .sum{color:var(--soft);margin-top:10px}
+.live{font-family:"Noto Serif TC",serif;font-size:30px;color:var(--terra);margin:18px 0 4px}
+.live .was{display:block;font-family:"Noto Sans TC",sans-serif;font-size:15px;color:var(--soft);margin-bottom:2px}.live small{font-family:"Noto Sans TC",sans-serif;font-size:14px;color:var(--soft);margin-left:8px}
+.opt-g{margin-top:22px}.opt-g>span{display:block;font-size:15px;margin-bottom:8px}
+.opts{display:grid;gap:10px}.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px;cursor:pointer;min-height:48px}
+.opt input{margin-top:6px;accent-color:var(--terra);width:18px;height:18px;flex:none}.opt:has(input:checked){border-color:var(--terra)}
+.opt small{display:block;color:var(--soft)}
+input[type=text],input[type=tel],input[type=email],input[type=number],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:11px 14px;min-height:48px}
+textarea{min-height:90px;resize:vertical}
+.hint{font-size:13px;color:var(--soft);margin-top:6px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.qty button{width:44px;height:44px;border:0;background:none;font-size:20px;color:var(--ink);cursor:pointer}.qty span{min-width:32px;text-align:center}
+.buy{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.buy .btn{flex:1 1 180px}
+.err{color:var(--terra);font-size:14px;margin-top:10px;min-height:1.4em}
+.pre{margin-top:18px;font-size:14px;color:var(--soft);border-left:3px solid var(--terra);padding:6px 0 6px 12px}
+.scenes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.scene{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px}
+.scene svg{width:64px;height:64px;color:var(--ink);margin-bottom:10px}.scene p{color:var(--soft);font-size:15px;margin-top:6px}
+.specs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.specs div{background:var(--card);padding:18px 20px}.specs b{display:block;font-family:"Noto Serif TC",serif;font-weight:600}.specs p{color:var(--soft);font-size:15px;margin-top:4px}
+.cart{max-width:760px;margin:0 auto}
+.line{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.line .ph{width:88px;height:88px;border-radius:6px;overflow:hidden;background:var(--bg2);display:grid;place-items:center}.line .ph img{width:100%;height:100%;object-fit:cover}.line .ph svg{width:80%}
+.line p{font-size:14px;color:var(--soft)}.line .r{text-align:right}.rm{background:none;border:0;color:var(--soft);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;min-height:44px}
+.tot{display:grid;gap:6px;padding:18px 0;font-size:16px}.tot div{display:flex;justify-content:space-between}.tot .all{font-family:"Noto Serif TC",serif;font-size:22px;color:var(--terra)}
+fieldset{border:0;padding:0;margin:30px 0 0}legend{font-family:"Noto Serif TC",serif;font-size:20px;margin-bottom:12px;padding:0}
+label.f{display:block;margin-bottom:14px;font-size:15px}label.f>span{display:block;margin-bottom:6px}.req{color:var(--terra)}
+.done{text-align:center;background:var(--card);border-radius:8px;padding:44px 24px;border:1px solid var(--line);max-width:640px;margin:0 auto}
+.done p{color:var(--soft);margin:10px auto 18px;max-width:30em}.ono{font-family:"Noto Serif TC",serif;font-size:34px;letter-spacing:.08em;color:var(--ink)!important;margin:0 auto 8px!important}
+.flow{counter-reset:s;display:grid;gap:12px;max-width:760px;margin:0 auto;padding:0;list-style:none}
+.flow li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 20px 16px 60px;position:relative}
+.flow li::before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:16px;width:28px;height:28px;border-radius:50%;background:var(--terra);color:#fff;display:grid;place-items:center;font-size:14px}
+.flow p{color:var(--soft);font-size:15px}
+details{border-bottom:1px solid var(--line);max-width:760px;margin:0 auto}summary{cursor:pointer;padding:18px 4px;font-family:"Noto Serif TC",serif;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"＋";color:var(--terra)}details[open] summary::after{content:"－"}details p{padding:0 4px 18px;color:var(--soft)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:15px;z-index:20;display:flex;gap:14px;align-items:center}
+.toast a{color:inherit;font-weight:700}
+
+.pay{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;text-align:left;margin-top:18px}
+.pay div{display:flex;justify-content:space-between;gap:12px;background:var(--bg);padding:12px 16px}.pay span{color:var(--soft);font-size:15px}.pay b{font-weight:500;overflow-wrap:anywhere;text-align:right}
+.pay div:first-child b{font-family:"Noto Serif TC",serif;font-size:22px;color:var(--terra)}
+.next{text-align:left;margin:20px auto;padding-left:1.4em;color:var(--soft);max-width:30em}.next li{margin:4px 0}.next b{color:var(--ink)}
+.sw{display:flex;gap:10px;flex-wrap:wrap}.sw label{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font-size:14px;color:var(--soft)}
+.sw input{position:absolute;opacity:0;pointer-events:none}.sw i{width:56px;height:34px;border-radius:6px;border:1px solid var(--line);box-shadow:inset 0 0 0 3px var(--card)}
+.sw input:checked+i{outline:2px solid var(--terra);outline-offset:2px}.sw input:focus-visible+i{outline:2px solid var(--terra);outline-offset:4px}
+.pcard .ph svg,.gal .main svg{color:var(--soft)}
+footer{padding:44px max(5vw,18px);text-align:center;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:900px){.notes{grid-template-columns:repeat(2,minmax(0,1fr))}.pd{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.links{display:none}.logo{font-size:17px;gap:8px}.logo span{white-space:nowrap}.mark{height:38px}.hero{grid-template-columns:minmax(0,1fr)}.gifts{grid-template-columns:minmax(0,1fr)}.opts.two,.opts.three{grid-template-columns:minmax(0,1fr)}.notes{grid-template-columns:minmax(0,1fr)}.line{grid-template-columns:64px minmax(0,1fr)}.line .ph{width:64px;height:64px}.line .r{grid-column:2;text-align:left}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <path id="drop" d="M0-7C3.4-2.6 5 .2 5 2.6A5 5 0 0 1-5 2.6C-5 .2-3.4-2.6 0-7Z"/>
+  <symbol id="couple" viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-width="6.25" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M62 70c0-18 12-30 28-30s28 12 28 30-12 32-28 32-28-14-28-32z"/><path d="M60 66c4-22 20-30 34-28 12 2 24 10 26 26-10-6-22-8-30-16-6 10-18 16-30 18z"/>
+   <path d="M118 84c0-16 11-27 25-27s25 11 25 27-11 29-25 29-25-13-25-29z"/><path d="M116 80c2-18 14-26 27-26 14 0 26 10 27 28 4 14 2 30-6 40M118 84c-4 16-2 30 4 40"/>
+   <path d="M40 176c4-40 24-64 50-66 18 0 30 10 36 22M104 176c2-30 18-52 40-54 24 0 38 24 40 54"/></g></symbol>
+  <symbol id="dog" viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M60 80c0-26 18-42 40-42s40 16 40 42-14 46-40 46-40-20-40-46z"/><path d="M64 62c-14-4-24 8-22 26 2 14 8 22 16 24M136 62c14-4 24 8 22 26-2 14-8 22-16 24"/>
+   <path d="M88 108c4 6 20 6 24 0M100 100v8"/><path d="M58 176c2-26 16-46 42-48 26 2 40 22 42 48"/></g></symbol>
+  <symbol id="catdog" viewBox="7 9 184 184"><g fill="none" stroke="currentColor" stroke-width="6.25" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 8)">
+   <path d="M42 94c0-20 12-32 28-32s28 12 28 32-10 32-28 32-28-12-28-32z"/>
+   <path d="M48 70c-10-4-20 2-22 14-2 14 2 30 10 32 6 2 10-6 10-16"/><path d="M92 70c10-4 20 2 22 14 2 14-2 30-10 32-6 2-10-6-10-16"/>
+   <ellipse cx="70" cy="108" rx="12" ry="9"/><ellipse cx="70" cy="104" rx="4.5" ry="3" fill="currentColor" stroke="none"/>
+   <circle cx="60" cy="90" r="2.4" fill="currentColor" stroke="none"/><circle cx="80" cy="90" r="2.4" fill="currentColor" stroke="none"/>
+   <path d="M114 86l4-26 16 16M170 86l-4-26-16 16"/><path d="M112 100c0-16 12-26 30-26s30 10 30 26-12 28-30 28-30-12-30-28z"/>
+   <circle cx="131" cy="98" r="2.4" fill="currentColor" stroke="none"/><circle cx="153" cy="98" r="2.4" fill="currentColor" stroke="none"/><path d="M138.5 105h7l-3.5 3.5z" fill="currentColor" stroke="none"/><path d="M136 113c2 3 4 3 6 0 2 3 4 3 6 0" stroke-width="4"/>
+   <path d="M126 108l-12-2M126 112l-12 3M158 108l12-2M158 112l12 3" stroke-width="4"/></g></symbol>
+  <symbol id="family" viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-width="6.25" stroke-linecap="round" stroke-linejoin="round">
+   <circle cx="58" cy="74" r="22"/><path d="M36 70c2-16 14-24 26-22 10 2 18 8 18 20"/><circle cx="142" cy="70" r="24"/><path d="M118 68c4-18 16-24 28-22 12 2 20 12 20 26 2 12-2 24-8 30"/>
+   <circle cx="100" cy="112" r="17"/><path d="M84 106c4-10 12-14 20-12 8 2 14 8 13 16"/>
+   <path d="M22 176c2-32 16-54 36-56 12 0 22 6 28 16M178 176c-2-34-16-56-36-58-12 0-22 8-28 18M70 176c2-20 14-34 30-34s28 14 30 34"/></g></symbol>
+  <symbol id="plate" viewBox="0 0 200 120"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round">
+   <rect x="16" y="22" width="168" height="76" rx="10"/><rect x="24" y="30" width="152" height="60" rx="6" stroke-width="1.2"/>
+   <circle cx="34" cy="40" r="3"/><circle cx="166" cy="40" r="3"/></g>
+   <text x="100" y="72" text-anchor="middle" font-family="Noto Serif TC,serif" font-size="26" fill="currentColor" textLength="124" lengthAdjust="spacingAndGlyphs">ABC-0159</text></symbol>
+  <symbol id="plate2" viewBox="0 0 200 120"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round">
+   <rect x="16" y="22" width="168" height="76" rx="10"/><rect x="24" y="30" width="152" height="60" rx="6" stroke-width="1.2"/>
+   <circle cx="34" cy="40" r="3"/><circle cx="166" cy="40" r="3"/></g>
+   <text x="100" y="72" text-anchor="middle" font-family="Noto Serif TC,serif" font-size="26" fill="currentColor" textLength="124" lengthAdjust="spacingAndGlyphs">ZOE-1314</text></symbol>
+ </defs>
+</svg>
+
+<nav><div class="wrap">
+ <a class="logo" href="#shop"><img class="mark" src="img/logo-mark.jpg" alt="3Draws 三滴印象 logo"><span>3Draws 三滴印象</span></a>
+ <div class="links"><a href="#shop">全部商品</a><a href="#guide">訂購須知</a></div>
+ <a class="cartbtn" href="#cart" aria-label="購物車"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 12h-13z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>購物車<span class="badge" id="count">0</span></a>
+</div></nav>
+
+<main id="view"></main>
+
+<footer>
+ <p style="margin:0;display:flex;align-items:center;justify-content:center;gap:8px;font-family:'Noto Serif TC',serif;letter-spacing:.08em;color:var(--ink,#3a3a3a)"><img src="img/logo-full.jpg" alt="" style="height:40px;width:auto;mix-blend-mode:multiply">3Draws 三滴印象</p>
+ <p style="margin-top:6px">官方 LINE：<a href="https://line.me/R/ti/p/@437yimwg" target="_blank" rel="noopener">@437yimwg</a>　｜　全品項預購・製作 5–10 個工作天　｜　<a href="#guide">訂購須知</a></p>
+</footer>
+<div class="toast" id="toast" role="status" hidden></div>
+<iframe name="gf" id="gf" title="送出" hidden></iframe>
+
+<script>
+{
+/* ======== 商品資料：新增商品只要在這裡加一筆 ======== */
+const SCENES={
+ gift:{n:'送禮紀念',d:'生日、週年、畢業、節日，把一張合照變成收得到、摸得到的心意。',i:'gift'},
+ wed:{n:'婚禮',d:'迎賓桌擺飾、送給新人的禮物，或是把婚紗照留成家裡的一角。',i:'couple'},
+ pet:{n:'毛小孩',d:'牠最可愛的樣子，做成放在玄關、書桌上的小小陪伴。',i:'catdog'},
+ baby:{n:'寶寶成長',d:'滿月、周歲、手手腳腳最小的時候，呱呱墜地的那個時刻。',i:'baby'},
+ family:{n:'全家福',d:'送給爸媽、新居落成，把一家人放在同一個畫面裡。',i:'family'},
+ car:{n:'愛車車牌鑰匙圈',d:'不論汽車、機車，都可以把自己的車牌號碼掛在鑰匙上。<br>業務也可以送給自己的客戶當作專屬禮物唷！',i:'plate'},
+ name:{n:'名字・紀念日',d:'用英文名字加上數字，例如 MIA-0520、AMY-2026，做成專屬的名字車牌。',i:'plate2'}
+};
+const PRODUCTS=[
+ {id:'plate',name:'客製化車牌鑰匙圈',kick:'Plate Keychain',tagline:'把愛車的號碼掛在鑰匙上，每天出門都帶著它。',form:'客製車牌',
+  sum:'選車牌底色、字色，打上你的車牌號碼，做成 4 × 2 cm 的立體車牌鑰匙圈，附金屬鑰匙圈與短鏈，需要其他尺寸請私訊小編。',
+  from:100,cover:'img/real-plate-keychain.jpg',imgs:['preview'],scenes:['car','name'],
+  opts:[
+   {k:'type',t:'radio',l:'車牌類型',c:[{v:'汽車',s:''},{v:'機車',s:''}]},
+   {k:'bg',t:'color',l:'車牌底色',c:[['白','#f7f6f2'],['黃','#f1c232'],['紅','#d64535'],['綠','#3e8e4f']]},
+   {k:'fg',t:'color',l:'數字顏色',c:[['黑','#1f1f1f'],['白','#ffffff'],['紅','#d03a2c']]},
+   {k:'text',t:'text',l:'車牌號碼',req:true,max:8,up:true,ph:'例：ABC-1234',h:'最多 3 個英文字母＋4 個數字，中間可加「-」。想做更長的文字，請先私訊 LINE@ 另外報價。'}],
+  price:()=>100,
+  preview:o=>{const C={白:'#fbfaf6',黃:'#f2c53d',紅:'#d84a3a',綠:'#3f8f52'},F={黑:'#1d1d1d',白:'#ffffff',紅:'#d23a2b'};
+   const bg=C[o.bg]||C['白'],fg=F[o.fg]||F['黑'],tx=esc((o.text||'ABC-1234').toUpperCase()).replace(/-/g,'·'),n=tx.length;
+   const sh=(h,f)=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*f).toString(16).padStart(2,'0')).join('');
+   const links=[0,1,2,3,4,5].map(i=>{const x=96+i*1.2,y=134-i*9.5;return i%2?`<ellipse cx="${x}" cy="${y}" rx="2.2" ry="5.4" fill="none" stroke="url(#pmt)" stroke-width="2.6"/>`:`<ellipse cx="${x}" cy="${y}" rx="4.6" ry="5.4" fill="none" stroke="url(#pmt)" stroke-width="2.6"/>`}).join('');
+   const slot=(x,y)=>`<rect x="${x}" y="${y}" width="5" height="16" rx="2.5" fill="${sh(bg,.82)}"/>`;
+   return `<svg viewBox="0 0 400 300" role="img" aria-label="車牌鑰匙圈預覽 ${tx}"><defs>
+    <radialGradient id="pbg" cx=".35" cy=".3" r="1"><stop offset="0" stop-color="#f4efe6"/><stop offset="1" stop-color="#ddd3c3"/></radialGradient>
+    <filter id="ptx" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .3  0 0 0 .09 0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="multiply"/></filter>
+    <filter id="psh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="6" dy="10" stdDeviation="7" flood-color="#5a4630" flood-opacity=".28"/></filter>
+    <filter id="pem" x="-5%" y="-10%" width="110%" height="130%"><feDropShadow dx="1.2" dy="2" stdDeviation=".6" flood-color="#000" flood-opacity=".35"/></filter>
+    <linearGradient id="pmt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fafaf8"/><stop offset=".4" stop-color="#a3a3a0"/><stop offset=".65" stop-color="#ecebe8"/><stop offset="1" stop-color="#7d7d7a"/></linearGradient>
+    <linearGradient id="pgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    <rect width="400" height="300" fill="url(#pbg)" filter="url(#ptx)"/>
+    <g transform="rotate(-9 210 170)"><g filter="url(#psh)">
+     <circle cx="104" cy="58" r="27" fill="none" stroke="url(#pmt)" stroke-width="5.5"/><path d="M80 66a27 27 0 0 1 10-30" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.3"/>
+     ${links}
+     <rect x="80" y="146" width="260" height="112" rx="9" fill="${sh(bg,.72)}"/>
+     <rect x="80" y="140" width="260" height="112" rx="9" fill="${bg}"/></g>
+     <rect x="86" y="146" width="248" height="100" rx="6" fill="none" stroke="${sh(bg,.86)}" stroke-width="2"/>
+     <rect x="80" y="140" width="260" height="112" rx="9" fill="url(#pgl)"/>
+     <circle cx="96" cy="152" r="4.2" fill="${sh(bg,.6)}"/>
+     ${slot(92,170)}${slot(92,214)}${slot(323,170)}${slot(323,214)}
+     <circle cx="160" cy="150" r="1.6" fill="${sh(bg,.8)}"/><circle cx="260" cy="150" r="1.6" fill="${sh(bg,.8)}"/>
+     <text x="211" y="${o.type==='機車'?222:226}" text-anchor="middle" filter="url(#pem)" font-family="'DIN Alternate','Barlow Condensed','Roboto Condensed','Arial Narrow',Arial,sans-serif" font-weight="700" font-size="${n>8?54:68}" textLength="${Math.min(200,n*26)}" lengthAdjust="spacingAndGlyphs" fill="${fg}">${tx}</text>
+    </g></svg>`},
+  specs:[['尺寸','車牌 4 × 2 cm，附金屬鑰匙圈與短鏈'],['車牌類型','汽車／機車'],['車牌底色','白、黃、紅、綠'],['數字顏色','黑、白、紅'],['號碼','英文字母、數字與「-」，最多 10 字']]},
+ {id:'photo',name:'照片客製化',kick:'Photo Line Art',tagline:'屬於你們的每張照片，都值得被紀念。\n送禮、婚禮、交換禮物、媽媽寫真、寶寶、毛小孩、全家福都適合。',form:'照片客製（黑白手繪線條風格、人物不畫五官）',
+  sum:'',
+  from:390,cover:'img/real-family-shadow.jpg',imgs:['img/real-family-shadow.jpg','img/real-family-studio.jpg','img/real-family-room.jpg','img/real-baby-studio.jpg','img/real-baby-room.jpg'],
+  scenes:['gift','wed','pet','baby','family'],
+  opts:[
+   {k:'dir',t:'radio',l:'方向',c:[{v:'直式',s:''},{v:'橫式',s:''}]},
+   {k:'size',t:'radio',l:'尺寸',h:'依照片比例手繪，標示為最大尺寸（含左右留白與底座），實際約差 ±2 cm；確認線稿時會告訴你成品尺寸。',c:[{v:'大（20×20 cm 以內）',p:690,o:1000,s:'特價'},{v:'中（15×15 cm 以內）',p:490,o:800,s:'特價'},{v:'小（10×10 cm 以內）',p:390,o:600,s:'特價'}]},
+   {k:'people',t:'number',l:'照片中人數（含寶寶、毛小孩）',d:2,min:1,h:'3 人以內為基本價，每多 1 人 +NT$50'},
+   {k:'engrave',t:'text',l:'底座刻字（選填）',max:15,en:true,ph:'例：2026/06/06 Family',h:'只能刻英文字母與數字，最多 15 字'}],
+  price:o=>({'大':690,'中':490,'小':390}[(o.size||'大')[0]]||690)+Math.max(0,(+o.people||1)-3)*50,
+  orig:o=>({'大':1000,'中':800,'小':600}[(o.size||'大')[0]]||1000)+Math.max(0,(+o.people||1)-3)*50,
+  specs:[['尺寸','大 20×20 cm、中 15×15 cm、小 10×10 cm 以內，依照片比例而定'],['風格','黑白手繪線條，人物不畫五官'],['線稿','完成後先給你確認，可免費修改 2 次'],['底座刻字','英文字母與數字，最多 15 字']],
+  photo:true}
+];
+const SHIP={'7-11 超商取貨':60,'全家超商取貨':60,'萊爾富超商取貨':60,'宅配到府':100};
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSd9ef5aIYYFSX_Ep3VI_OoOcug-R0FADtJUtC6mepOvHj9BqA/formResponse';
+const LINE='https://line.me/R/ti/p/@437yimwg';
+/* 轉帳帳號：上線前換成你的帳號 */
+const BANK={bank:'822 中國信託',acct:'288540512345',holder:'李柔鈺'};
+/* ================================================ */
+const V=document.getElementById('view');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ICON={
+ gift:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="26" width="44" height="28" rx="3"/><path d="M8 18h48v8H8zM32 18v36M32 18c-6-10-18-8-14 0M32 18c6-10 18-8 14 0"/></svg>',
+ baby:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 50c-5-2-7-8-6-14 1-5 3-9 3-14 0-3 2-5 4-4 2 1 2 4 2 6M21 24c0-5 1-8 3-8s3 3 3 7M27 23c0-5 1-8 3-8s3 3 3 8v10c2-3 4-4 6-3 2 2-1 6-3 10-3 6-6 12-12 14"/><ellipse cx="46" cy="40" rx="7" ry="11"/><circle cx="41" cy="25" r="2"/><circle cx="45" cy="23" r="2"/><circle cx="49" cy="24" r="2"/><circle cx="52" cy="27" r="1.6"/></svg>',
+ tagi:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 24h44v20H10z"/><path d="M18 34h28"/><path d="M32 16v8"/><circle cx="32" cy="14" r="2"/></svg>'
+};
+const pic=(src,alt,p)=>src==='preview'&&p?p.preview(p.defaults()):src.startsWith('svg:')?`<svg viewBox="0 0 200 120" role="img" aria-label="${esc(alt)}示意"><use href="#${src.slice(4)}" color="currentColor"/></svg>`:`<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">`;
+const sceneIcon=k=>{const i=SCENES[k].i;return ICON[i]||(i.startsWith('plate')?`<svg viewBox="0 0 200 120"><use href="#${i}" color="currentColor"/></svg>`:`<svg viewBox="0 0 200 200"><use href="#${i}" color="currentColor"/></svg>`)};
+const P=id=>PRODUCTS.find(p=>p.id===id);
+PRODUCTS.forEach(p=>p.defaults=()=>Object.fromEntries(p.opts.filter(x=>x.c).map(x=>[x.k,x.t==='color'?x.c[0][0]:x.c[0].v])));
+let cart=[];try{cart=JSON.parse(localStorage.getItem('sd-cart')||'[]').filter(i=>P(i.pid))}catch(e){}
+const save=()=>{try{localStorage.setItem('sd-cart',JSON.stringify(cart))}catch(e){};document.getElementById('count').textContent=cart.reduce((a,i)=>a+i.qty,0)};
+const money=n=>'NT$'+n.toLocaleString('en-US');
+const optText=(p,o)=>p.opts.filter(x=>o[x.k]!==undefined&&o[x.k]!=='').map(x=>`${x.l.replace(/（.*?）/,'')}：${o[x.k]}`).join('｜');
+let toastT;const toast=h=>{const t=document.getElementById('toast');t.innerHTML=h;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,3500)};
+
+
+function home(){
+ V.innerHTML=`<header class="band"><div class="wrap hero">
+  <div><span class="tag">預購中・製作約 5–10 個工作天</span><h1>把最珍貴的合影，<br>變成觸手可及的立體紀念</h1>
+  <p class="lead">一張照片，就能做成擺在書桌、床頭，或送給重要的人的小小紀念。</p>
+  <div style="margin-top:28px"><a class="btn" href="#products">選購商品</a></div></div>
+  <div class="frame"><img src="img/real-family-studio.jpg" width="1184" height="1076" alt="一家三口線條人像 3D 列印擺飾實拍" fetchpriority="high"></div>
+ </div></header>
+ <section class="band alt" id="products"><div class="wrap">
+  <div class="grid" id="grid"></div>
+ </div></section>
+ <section class="band alt"><div class="wrap"><div class="notes">
+  <div><b>全品項預購</b><p>付款與線稿確認後，約 5–10 個工作天寄出。</p></div>
+  <div><b>線稿先確認</b><p>照片客製會先給你看線稿，可免費修改 2 次。</p></div>
+  <div><b>全額轉帳</b><p>送出訂單後畫面直接顯示金額與轉帳帳號，付款後開始製作。</p></div>
+  <div><b>運費</b><p>超商取貨 NT$60，宅配到府 NT$100。</p></div>
+ </div><p class="note"><a href="#guide">看完整訂購須知</a></p></div></section>`;
+ renderGrid();
+}
+function renderGrid(){
+ document.getElementById('grid').innerHTML=PRODUCTS.map(p=>`<a class="pcard" href="#product-${p.id}"><div class="ph">${pic(p.cover||p.imgs[0],p.name,p)}</div><div class="tx"><p class="kick">${esc(p.kick||'')}</p><h3>${esc(p.name)}</h3><p>${esc(p.tagline||p.sum).replace(/\n/g,'<br>')}</p><div class="pf"><span class="price">${money(p.from)} 起</span><span class="go">選購 →</span></div></div></a>`).join('');
+}
+
+function product(p){
+ const st={qty:1,o:{}};p.opts.forEach(x=>{if(x.t==='color')st.o[x.k]=x.c[0][0];if(x.t==='radio')st.o[x.k]=x.c[0].v;if(x.t==='number')st.o[x.k]=x.d});
+ V.innerHTML=`<section class="band"><div class="wrap">
+  <p class="crumb"><a href="#shop">全部商品</a>　/　${esc(p.name)}</p>
+  <div class="pd">
+   <div class="gal"><div class="frame main" id="main">${pic(p.imgs[0],p.name,p)}</div>
+    ${p.imgs.length>1?`<div class="thumbs">${p.imgs.map((s,i)=>`<button type="button" data-i="${i}" aria-pressed="${!i}" aria-label="第 ${i+1} 張圖">${pic(s,p.name)}</button>`).join('')}</div>`:''}
+    ${p.preview?'<p class="note" style="text-align:left">即時預覽，依你選的顏色與號碼顯示；實品為 3D 列印，顏色以實物為準。</p>':''}</div>
+   <div><h1>${esc(p.name)}</h1>${p.sum?`<p class="sum">${esc(p.sum)}</p>`:''}
+    <p class="live" id="live"></p>
+    <form id="pf" novalidate>
+    ${p.opts.map(x=>x.t==='radio'?`<div class="opt-g"><span>${x.l}</span><div class="opts ${x.c.length===3?'three':'two'}">${x.c.map((c,i)=>`<label class="opt"><input type="radio" name="${x.k}" value="${esc(c.v)}"${i?'':' checked'}><span>${esc(c.v)}</span></label>`).join('')}</div>${x.h?`<p class="hint">${esc(x.h)}</p>`:''}</div>`
+      :x.t==='color'?`<div class="opt-g"><span>${x.l}</span><div class="sw">${x.c.map(([n,h],i)=>`<label><input type="radio" name="${x.k}" value="${n}"${i?'':' checked'}><i style="background:${h}"></i>${n}</label>`).join('')}</div></div>`
+      :x.t==='number'?`<label class="opt-g" style="display:block"><span>${x.l}</span><input type="number" name="${x.k}" min="${x.min}" value="${x.d}" inputmode="numeric">${x.h?`<p class="hint">${x.h}</p>`:''}</label>`
+      :`<label class="opt-g" style="display:block"><span>${x.l}${x.req?' <b class="req">*</b>':''}</span><input type="text" name="${x.k}"${x.max?` maxlength="${x.max}"`:''}${x.up?' style="text-transform:uppercase;letter-spacing:.06em"':''} placeholder="${esc(x.ph||'')}">${x.h?`<p class="hint">${x.h}</p>`:''}</label>`).join('')}
+    <div class="opt-g"><span>數量</span><div class="qty"><button type="button" data-q="-1" aria-label="減少">−</button><span id="q">1</span><button type="button" data-q="1" aria-label="增加">＋</button></div></div>
+    <p class="err" id="perr" role="alert"></p>
+    <div class="buy"><button class="btn ghost" type="button" id="add">加入購物車</button><button class="btn" type="button" id="now">直接購買</button></div>
+    </form>
+    <p class="pre">預購商品：${p.photo?'付款與線稿確認後':'確認入帳後'}約 5–10 個工作天寄出。付款後到官方 LINE @437yimwg 回報末五碼${p.photo?'並傳照片':''}。</p>
+   </div>
+  </div></div></section>
+  <section class="band alt"><div class="wrap"><div class="head"><h2>適合的場景</h2></div>
+   <div class="scenes">${p.scenes.map(k=>`<div class="scene">${sceneIcon(k)}<h3>${SCENES[k].n}</h3><p>${SCENES[k].d}</p></div>`).join('')}</div></div></section>${p.photo?`
+  <section class="band"><div class="wrap">
+   <div class="head c"><h2>收到的那一刻，也是禮物的一部分</h2></div>
+   <div class="gifts">${[['gift-1-closed','封蠟卡片與麻繩'],['gift-2-open','打開是米白、米黃碎紙'],['gift-3-shelf','拿出來就能擺']].map(([f,n])=>`<figure style="margin:0"><div class="frame"><img src="img/${f}.jpg" loading="lazy" alt="3Draws 三滴印象禮盒包裝實拍：${n}"></div></figure>`).join('')}</div>
+  </div></section>`:''}`;
+ const f=document.getElementById('pf'),live=document.getElementById('live');
+ const read=()=>{p.opts.forEach(x=>{const el=x.t==='radio'||x.t==='color'?f.querySelector(`[name="${x.k}"]:checked`):f.elements[x.k];st.o[x.k]=el?(x.t==='number'?Math.max(x.min||1,parseInt(el.value,10)||x.d):el.value.trim()):''})};
+ const upd=()=>{read();if(p.preview)document.getElementById('main').innerHTML=p.preview(st.o);const u=p.price(st.o);live.innerHTML=`${p.orig?`<s class="was">原價 ${money(p.orig(st.o)*st.qty)}</s>特價 `:''}${money(u*st.qty)}<small>${st.qty>1?`${money(u)} × ${st.qty}`:''}${p.photo&&st.o.people>3?`（含加人 +${money((st.o.people-3)*50)}）`:''}</small>`};
+ f.addEventListener('input',upd);f.addEventListener('change',upd);
+ f.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{st.qty=Math.max(1,st.qty+ +b.dataset.q);document.getElementById('q').textContent=st.qty;upd()});
+ V.querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>{document.getElementById('main').innerHTML=pic(p.imgs[b.dataset.i],p.name);V.querySelectorAll('.thumbs button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ const add=()=>{read();const e=document.getElementById('perr');e.textContent='';
+  for(const x of p.opts){if(x.req&&!st.o[x.k]){e.textContent=`請填寫${x.l}`;return false}
+   if(x.up&&st.o[x.k]){const s=st.o[x.k].toUpperCase(),L=(s.match(/[A-Z]/g)||[]).length,D=(s.match(/[0-9]/g)||[]).length;if(!/^[A-Z0-9-]+$/.test(s)||L>3||D>4){e.innerHTML=`車牌號碼最多 3 個英文字母＋4 個數字。想做更長的文字，請先<a href="${LINE}" target="_blank" rel="noopener">私訊 LINE@</a> 另外報價。`;return false}}
+   if(x.en&&st.o[x.k]&&!/^[A-Za-z0-9 .,&'\/\-!?#+:]+$/.test(st.o[x.k])){e.textContent=`${x.l.replace(/（.*?）/,'')}只能使用英文字母與數字`;return false}}
+  p.opts.forEach(x=>{if(x.up&&st.o[x.k])st.o[x.k]=st.o[x.k].toUpperCase()});cart.push({pid:p.id,o:{...st.o},qty:st.qty});save();return true};
+ document.getElementById('add').onclick=()=>{if(add())toast(`已加入購物車　<a href="#cart">去結帳</a>`)};
+ document.getElementById('now').onclick=()=>{if(add())location.hash='cart'};
+ upd();
+}
+
+const cartTotal=()=>cart.reduce((a,i)=>a+P(i.pid).price(i.o)*i.qty,0);
+function cartView(){
+ if(!cart.length){V.innerHTML=`<section class="band"><div class="wrap cart"><div class="head"><h2>購物車</h2></div><p class="empty">購物車是空的。</p><a class="btn" href="#shop">去逛逛</a></div></section>`;return}
+ V.innerHTML=`<section class="band"><div class="wrap cart"><div class="head"><h2>購物車</h2></div>
+  <div id="lines"></div><div class="tot" id="tot"></div>
+  <form id="co" novalidate>
+   <fieldset><legend>聯絡資料</legend>
+    <label class="f"><span>姓名 <b class="req">*</b></span><input type="text" name="name" autocomplete="name"></label>
+    <label class="f"><span>手機號碼 <b class="req">*</b></span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="09xx-xxx-xxx"></label>
+    <label class="f"><span>LINE ID</span><input type="text" name="line"></label>
+    <label class="f"><span>Email</span><input type="email" name="email" autocomplete="email"></label></fieldset>
+   <fieldset><legend>寄送方式 <b class="req">*</b></legend>
+    <div class="opts two">${Object.entries(SHIP).map(([k,v])=>`<label class="opt"><input type="radio" name="ship" value="${k}"><span>${k.replace('超商取貨',' 取貨')}<small>運費 ${money(v)}</small></span></label>`).join('')}</div>
+    <label class="f" id="cvsf" hidden style="margin-top:14px"><span>取貨門市名稱＋店號 <b class="req">*</b></span><input type="text" name="cvs" placeholder="例：台北府前門市 123456"></label>
+    <label class="f" id="homef" hidden style="margin-top:14px"><span>收件地址（含郵遞區號） <b class="req">*</b></span><input type="text" name="addr" autocomplete="street-address"></label>
+    <label class="f" style="margin-top:14px"><span>收件人姓名與手機（與訂購人相同可留空）</span><input type="text" name="recv"></label>
+    <p class="hint" style="margin-top:-6px">超商取貨請填證件上的真實姓名。</p></fieldset>
+   <fieldset><legend>備註</legend><label class="f"><textarea name="note" aria-label="備註" placeholder="送禮對象、希望的感覺、特殊需求都可以寫下來"></textarea></label></fieldset>
+   <label class="opt" style="margin-top:8px"><input type="checkbox" name="ack"><span>我已了解所有商品皆為預購，需等待 5–10 個工作天製作後寄出，並以全額轉帳付款 <b class="req">*</b></span></label>
+   <p class="err" id="cerr" role="alert"></p>
+   <button class="btn" type="submit" id="go" style="width:100%;margin-top:6px">送出訂單</button>
+   <p class="hint" style="text-align:center;margin-top:12px">送出後會顯示應付金額與轉帳帳號。轉帳後到官方 LINE @437yimwg 回報訂單編號、末五碼${cart.some(i=>P(i.pid).photo)?'與照片':''}。</p>
+  </form></div></section>`;
+ const co=document.getElementById('co');
+ const draw=()=>{
+  document.getElementById('lines').innerHTML=cart.map((i,n)=>{const p=P(i.pid),u=p.price(i.o);return `<div class="line"><a class="ph" href="#product-${p.id}">${p.preview?p.preview(i.o):pic(p.imgs[0],p.name)}</a><div><b>${esc(p.name)}</b><p>${esc(optText(p,i.o))}</p><div class="qty" style="margin-top:8px"><button type="button" data-n="${n}" data-d="-1" aria-label="減少">−</button><span>${i.qty}</span><button type="button" data-n="${n}" data-d="1" aria-label="增加">＋</button></div></div><div class="r"><b>${money(u*i.qty)}</b><br><button class="rm" type="button" data-rm="${n}">移除</button></div></div>`}).join('');
+  const s=co.querySelector('[name=ship]:checked'),fee=s?SHIP[s.value]:0;
+  document.getElementById('tot').innerHTML=`<div><span>商品小計</span><span>${money(cartTotal())}</span></div><div><span>運費</span><span>${s?money(fee):'選擇寄送方式後計算'}</span></div><div class="all"><span>合計</span><span>${money(cartTotal()+fee)}</span></div>`;
+  V.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const it=cart[b.dataset.n];it.qty=Math.max(1,it.qty+ +b.dataset.d);save();draw()});
+  V.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.rm,1);save();cart.length?draw():cartView()});
+ };
+ co.addEventListener('change',e=>{if(e.target.name==='ship'){const h=e.target.value==='宅配到府';document.getElementById('homef').hidden=!h;document.getElementById('cvsf').hidden=h;draw()}});
+ co.addEventListener('submit',e=>{e.preventDefault();submit(co)});
+ draw();
+}
+
+function submit(co){
+ const v=n=>(co.elements[n]?.value||'').trim(),err=document.getElementById('cerr'),go=document.getElementById('go');
+ const ship=co.querySelector('[name=ship]:checked'),miss=[];
+ if(!v('name'))miss.push('姓名');if(!/^[0-9+\-\s]{8,}$/.test(v('phone')))miss.push('手機號碼');
+ if(!ship)miss.push('寄送方式');else if(ship.value==='宅配到府'?!v('addr'):!v('cvs'))miss.push(ship.value==='宅配到府'?'收件地址':'取貨門市');
+ if(!co.elements.ack.checked)miss.push('預購須知確認');
+ if(miss.length){err.textContent='請完成：'+miss.join('、');return}
+ const d=new Date(),no='SD'+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+ const fee=SHIP[ship.value],total=cartTotal()+fee;
+ const lines=pid=>cart.filter(i=>i.pid===pid).map(i=>{const p=P(i.pid);return `${optText(p,i.o)}｜數量 ${i.qty}｜${money(p.price(i.o)*i.qty)}`}).join('\n');
+ const all=cart.map(i=>{const p=P(i.pid);return `${p.name}（${optText(p,i.o)}）× ${i.qty} = ${money(p.price(i.o)*i.qty)}`}).join('；');
+ const fields=[['entry.891548940',v('name')],['entry.1078943896',v('phone')],['entry.1408569768',v('line')],['entry.2069560452',v('email')],
+  ['entry.327077268',lines('photo')],['entry.1355443691',lines('plate')],['entry.1455624912',ship.value],
+  ['entry.2026426178',ship.value==='宅配到府'?'':v('cvs')],['entry.975403305',ship.value==='宅配到府'?v('addr'):''],['entry.452026216',v('recv')],
+  ['entry.574111295',`訂單編號 ${no}｜合計 ${money(total)}（含運費 ${money(fee)}）｜明細：${all}${v('note')?'｜備註：'+v('note'):''}`],
+  ['entry.832316490','我已了解所有商品皆為預購，需等待 5–10 個工作天製作後寄出']];
+ [...new Set(cart.map(i=>P(i.pid).form).filter(Boolean))].forEach(x=>fields.push(['entry.1855933915',x]));
+ if(cart.some(i=>P(i.pid).photo))fields.push(['entry.1981004816','下單後傳送照片至本店 LINE（請註明訂購人姓名）']);
+ const hf=document.createElement('form');hf.method='POST';hf.action=FORM;hf.target='gf';hf.hidden=true;
+ fields.forEach(([k,val])=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=val;hf.appendChild(i)});
+ document.body.appendChild(hf);
+ go.disabled=true;go.textContent='送出中…';err.textContent='';
+ let ok=false;
+ document.getElementById('gf').onload=()=>{if(ok||!go.disabled)return;ok=true;hf.remove();const need=[...new Set(cart.filter(i=>P(i.pid).photo).map(()=>'照片'))];cart=[];save();doneView(no,total,need)};
+ try{hf.submit()}catch(x){}
+ setTimeout(()=>{if(!ok){go.disabled=false;go.textContent='送出訂單';err.textContent='送出沒有成功，請稍後再試，或直接私訊官方 LINE @437yimwg 下單。';hf.remove()}},12000);
+}
+function doneView(no,total,need){
+ const msg=`你好，我的訂單編號是 ${no}，已轉帳 ${money(total)}，帳號末五碼：`;
+ V.innerHTML=`<section class="band"><div class="done"><h2>謝謝你，訂單已送出</h2><p style="margin-bottom:4px">你的訂單編號</p><p class="ono">${esc(no)}</p>
+  <div class="pay"><div><span>應付金額（含運費）</span><b>${money(total)}</b></div>
+   <div><span>銀行</span><b>${esc(BANK.bank)}</b></div><div><span>帳號</span><b id="acct">${esc(BANK.acct)}</b></div><div><span>戶名</span><b>${esc(BANK.holder)}</b></div></div>
+  <div class="chips" style="justify-content:center;margin-top:14px"><button class="chip" type="button" data-c="${esc(no)}">複製訂單編號</button><button class="chip" type="button" data-c="${esc(BANK.acct)}">複製帳號</button></div>
+  <ol class="next"><li>請全額轉帳 <b>${money(total)}</b>。</li><li>到官方 LINE <b>@437yimwg</b> 回報訂單編號與<b>轉帳帳號末五碼</b>${need.length?`，並提供<b>${need.join('、')}</b>`:''}。</li><li>確認入帳後開始製作${need.includes('照片')?'，線稿會先傳給你確認':''}。</li></ol>
+  <a class="btn" href="https://line.me/R/oaMessage/@437yimwg/?${encodeURIComponent(msg)}" target="_blank" rel="noopener">開啟 LINE 回報末五碼</a>
+  <p class="hint">這個頁面離開後不會保留，建議先截圖。</p></div></section>`;
+ V.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>navigator.clipboard?.writeText(b.dataset.c).then(()=>b.textContent='已複製').catch(()=>{}));
+ window.scrollTo(0,0);
+}
+function guide(){
+ V.innerHTML=`<section class="band"><div class="wrap"><div class="head c"><h2>訂購須知</h2><p class="lead">網頁下單並看到轉帳帳號，LINE@ 回報末五碼與照片。</p></div>
+ <ol class="flow">
+  <li><b>網頁選商品下單</b><p>選好商品與選項，加入購物車後填寫寄送資料送出。</p></li>
+  <li><b>畫面顯示金額與轉帳帳號</b><p>送出後會看到訂單編號、應付金額（含運費）與轉帳帳號，請全額轉帳。</p></li>
+  <li><b>到 LINE@ 回報</b><p>加入 <a href="${LINE}" target="_blank" rel="noopener">@437yimwg</a>，傳訂單編號與轉帳帳號末五碼；照片客製請一併傳照片。</p></li>
+  <li><b>確認線稿</b><p>確認入帳後開始製作；照片客製會先傳線稿給你確認，可免費修改 2 次。</p></li>
+  <li><b>製作與寄出</b><p>全品項預購，約 5–10 個工作天寄出，出貨時在 LINE@ 通知你。</p></li>
+ </ol>
+ <div style="margin-top:40px">
+  <details><summary>照片畫質不夠高可以嗎？</summary><p>手機拍的照片通常就夠用，人物輪廓清楚、不要太暗或太糊最好；若照片不適合，我們會在 LINE 上先跟你討論。</p></details>
+  <details><summary>運費多少？</summary><p>7-11、全家、萊爾富超商取貨 NT$60，宅配到府 NT$100。</p></details>
+  <details><summary>可以刻中文嗎？</summary><p>底座刻字目前只能使用英文字母與數字，最多 15 個字。</p></details>
+  <details><summary>付款方式？</summary><p>只接受全額轉帳，付款完成後才開始繪圖與製作。</p></details>
+ </div></div></section>`;
+}
+function route(){
+ const h=location.hash.slice(1);
+ if(h.startsWith('product-')&&P(h.slice(8)))product(P(h.slice(8)));
+ else if(h==='cart')cartView();else if(h==='guide')guide();
+ else{home();if(h==='products')document.getElementById('products').scrollIntoView();return}
+ window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);save();route();
+}
+</script>
+</body>
+</html>
