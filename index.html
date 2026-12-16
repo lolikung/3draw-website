@@ -219,7 +219,7 @@ const PRODUCTS=[
   specs:[['尺寸','車牌 4 × 2 cm，附金屬鑰匙圈與短鏈'],['車牌類型','汽車／機車'],['車牌底色','白、黃、紅、綠'],['數字顏色','黑、白、紅'],['號碼','英文字母、數字與「-」，最多 10 字']]},
  {id:'photo',name:'照片客製化',kick:'Photo Line Art',tagline:'屬於你們的每張照片，都值得被紀念。\n送禮、婚禮、交換禮物、媽媽寫真、寶寶、毛小孩、全家福都適合。',form:'照片客製（黑白手繪線條風格、人物不畫五官）',
   sum:'',
-  from:390,cover:'img/real-family-shadow.jpg',imgs:['img/real-family-shadow.jpg','img/real-family-studio.jpg','img/real-family-room.jpg','img/real-baby-studio.jpg','img/real-baby-room.jpg'],
+  from:390,cover:'img/real-family-shadow.jpg',imgs:['img/real-family-shadow.jpg','img/demo-baby-cafe.jpg','img/demo-family-cafe.jpg'],demoNote:true,
   scenes:['gift','wed','pet','baby','family'],
   opts:[
    {k:'dir',t:'radio',l:'方向',c:[{v:'直式',s:''},{v:'橫式',s:''}]},
@@ -256,11 +256,10 @@ let toastT;const toast=h=>{const t=document.getElementById('toast');t.innerHTML=
 
 
 function home(){
- V.innerHTML=`<header class="band"><div class="wrap hero">
+ V.innerHTML=`<header class="band"><div class="wrap hero" style="grid-template-columns:minmax(0,1fr)">
   <div><span class="tag">預購中・製作約 5–10 個工作天</span><h1>把最珍貴的合影，<br>變成觸手可及的立體紀念</h1>
   <p class="lead">一張照片，就能做成擺在書桌、床頭，或送給重要的人的小小紀念。</p>
   <div style="margin-top:28px"><a class="btn" href="#products">選購商品</a></div></div>
-  <div class="frame"><img src="img/real-family-studio.jpg" width="1184" height="1076" alt="一家三口線條人像 3D 列印擺飾實拍" fetchpriority="high"></div>
  </div></header>
  <section class="band alt" id="products"><div class="wrap">
   <div class="grid" id="grid"></div>
@@ -284,6 +283,7 @@ function product(p){
   <div class="pd">
    <div class="gal"><div class="frame main" id="main">${pic(p.imgs[0],p.name,p)}</div>
     ${p.imgs.length>1?`<div class="thumbs">${p.imgs.map((s,i)=>`<button type="button" data-i="${i}" aria-pressed="${!i}" aria-label="第 ${i+1} 張圖">${pic(s,p.name)}</button>`).join('')}</div>`:''}
+    ${p.demoNote?'<p class="note" style="text-align:left">示意圖僅供參考</p>':''}
     ${p.preview?'<p class="note" style="text-align:left">即時預覽，依你選的顏色與號碼顯示；實品為 3D 列印，顏色以實物為準。</p>':''}</div>
    <div><h1>${esc(p.name)}</h1>${p.sum?`<p class="sum">${esc(p.sum)}</p>`:''}
     <p class="live" id="live"></p>
