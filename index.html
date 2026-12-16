@@ -96,6 +96,8 @@ textarea{min-height:90px;resize:vertical}
 .line p{font-size:14px;color:var(--soft)}.line .r{text-align:right}.rm{background:none;border:0;color:var(--soft);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;min-height:44px}
 .tot{display:grid;gap:6px;padding:18px 0;font-size:16px}.tot div{display:flex;justify-content:space-between}.tot .all{font-family:"Noto Serif TC",serif;font-size:22px;color:var(--terra)}
 fieldset{border:0;padding:0;margin:30px 0 0}legend{font-family:"Noto Serif TC",serif;font-size:20px;margin-bottom:12px;padding:0}
+select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:11px 12px;min-height:48px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.row3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 110px;gap:10px}.flab{display:block;margin-bottom:6px;font-size:15px}input[readonly]{background:var(--bg2)}
 label.f{display:block;margin-bottom:14px;font-size:15px}label.f>span{display:block;margin-bottom:6px}.req{color:var(--terra)}
 .done{text-align:center;background:var(--card);border-radius:8px;padding:44px 24px;border:1px solid var(--line);max-width:640px;margin:0 auto}
 .done p{color:var(--soft);margin:10px auto 18px;max-width:30em}.ono{font-family:"Noto Serif TC",serif;font-size:34px;letter-spacing:.08em;color:var(--ink)!important;margin:0 auto 8px!important}
@@ -233,7 +235,10 @@ const PRODUCTS=[
   specs:[['尺寸','大 20×20 cm、中 15×15 cm、小 10×10 cm 以內，依照片比例而定'],['風格','黑白手繪線條，人物不畫五官'],['線稿','完成後先給你確認，可免費修改 2 次'],['底座刻字','英文字母與數字，大 20 字、中 15 字、小 10 字']],
   photo:true}
 ];
-const SHIP={'7-11 超商取貨':60,'全家超商取貨':60,'萊爾富超商取貨':60,'宅配到府':100};
+const SHIP={'7-11 超商取貨':60,'全家超商取貨':60,'宅配到府':100};
+const STORE_MAP={'7-11 超商取貨':['7-11 門市查詢','https://emap.pcsc.com.tw/'],'全家超商取貨':['全家門市查詢','https://www.family.com.tw/Marketing/zh/Map']};
+/* 縣市、鄉鎮市區、3 碼郵遞區號（資料：donma/TaiwanAddressCityAreaRoadChineseEnglishJSON） */
+const ZIP={"臺北市":[["中正區","100"],["大同區","103"],["中山區","104"],["松山區","105"],["大安區","106"],["萬華區","108"],["信義區","110"],["士林區","111"],["北投區","112"],["內湖區","114"],["南港區","115"],["文山區","116"]],"基隆市":[["仁愛區","200"],["信義區","201"],["中正區","202"],["中山區","203"],["安樂區","204"],["暖暖區","205"],["七堵區","206"]],"新北市":[["萬里區","207"],["金山區","208"],["板橋區","220"],["汐止區","221"],["深坑區","222"],["石碇區","223"],["瑞芳區","224"],["平溪區","226"],["雙溪區","227"],["貢寮區","228"],["新店區","231"],["坪林區","232"],["烏來區","233"],["永和區","234"],["中和區","235"],["土城區","236"],["三峽區","237"],["樹林區","238"],["鶯歌區","239"],["三重區","241"],["新莊區","242"],["泰山區","243"],["林口區","244"],["蘆洲區","247"],["五股區","248"],["八里區","249"],["淡水區","251"],["三芝區","252"],["石門區","253"]],"連江縣":[["南竿鄉","209"],["北竿鄉","210"],["莒光鄉","211"],["東引鄉","212"]],"宜蘭縣":[["宜蘭市","260"],["壯圍鄉","263"],["頭城鎮","261"],["礁溪鄉","262"],["員山鄉","264"],["羅東鎮","265"],["三星鄉","266"],["大同鄉","267"],["五結鄉","268"],["冬山鄉","269"],["蘇澳鎮","270"],["南澳鄉","272"]],"新竹市":[["東區","300"],["北區","300"],["香山區","300"]],"新竹縣":[["寶山鄉","308"],["竹北市","302"],["湖口鄉","303"],["新豐鄉","304"],["新埔鎮","305"],["關西鎮","306"],["芎林鄉","307"],["竹東鎮","310"],["五峰鄉","311"],["橫山鄉","312"],["尖石鄉","313"],["北埔鄉","314"],["峨眉鄉","315"]],"桃園市":[["中壢區","320"],["平鎮區","324"],["龍潭區","325"],["楊梅區","326"],["新屋區","327"],["觀音區","328"],["桃園區","330"],["龜山區","333"],["八德區","334"],["大溪區","335"],["復興區","336"],["大園區","337"],["蘆竹區","338"]],"苗栗縣":[["竹南鎮","350"],["頭份市","351"],["三灣鄉","352"],["南庄鄉","353"],["獅潭鄉","354"],["後龍鎮","356"],["通霄鎮","357"],["苑裡鎮","358"],["苗栗市","360"],["造橋鄉","361"],["頭屋鄉","362"],["公館鄉","363"],["大湖鄉","364"],["泰安鄉","365"],["銅鑼鄉","366"],["三義鄉","367"],["西湖鄉","368"],["卓蘭鎮","369"]],"臺中市":[["中區","400"],["東區","401"],["南區","402"],["西區","403"],["北區","404"],["北屯區","406"],["西屯區","407"],["南屯區","408"],["太平區","411"],["大里區","412"],["霧峰區","413"],["烏日區","414"],["豐原區","420"],["后里區","421"],["石岡區","422"],["東勢區","423"],["和平區","424"],["新社區","426"],["潭子區","427"],["大雅區","428"],["神岡區","429"],["大肚區","432"],["沙鹿區","433"],["龍井區","434"],["梧棲區","435"],["清水區","436"],["大甲區","437"],["外埔區","438"],["大安區","439"]],"彰化縣":[["彰化市","500"],["芬園鄉","502"],["花壇鄉","503"],["秀水鄉","504"],["鹿港鎮","505"],["福興鄉","506"],["線西鄉","507"],["和美鎮","508"],["伸港鄉","509"],["員林市","510"],["社頭鄉","511"],["永靖鄉","512"],["埔心鄉","513"],["溪湖鎮","514"],["大村鄉","515"],["埔鹽鄉","516"],["田中鎮","520"],["北斗鎮","521"],["田尾鄉","522"],["埤頭鄉","523"],["溪州鄉","524"],["竹塘鄉","525"],["二林鎮","526"],["大城鄉","527"],["芳苑鄉","528"],["二水鄉","530"]],"南投縣":[["南投市","540"],["中寮鄉","541"],["草屯鎮","542"],["國姓鄉","544"],["埔里鎮","545"],["仁愛鄉","546"],["名間鄉","551"],["集集鎮","552"],["水里鄉","553"],["魚池鄉","555"],["信義鄉","556"],["竹山鎮","557"],["鹿谷鄉","558"]],"嘉義市":[["西區","600"],["東區","600"]],"嘉義縣":[["番路鄉","602"],["梅山鄉","603"],["竹崎鄉","604"],["阿里山鄉","605"],["中埔鄉","606"],["大埔鄉","607"],["水上鄉","608"],["鹿草鄉","611"],["太保市","612"],["朴子市","613"],["東石鄉","614"],["六腳鄉","615"],["新港鄉","616"],["民雄鄉","621"],["大林鎮","622"],["溪口鄉","623"],["義竹鄉","624"],["布袋鎮","625"]],"雲林縣":[["斗南鎮","630"],["大埤鄉","631"],["虎尾鎮","632"],["土庫鎮","633"],["褒忠鄉","634"],["東勢鄉","635"],["臺西鄉","636"],["崙背鄉","637"],["麥寮鄉","638"],["斗六市","640"],["林內鄉","643"],["古坑鄉","646"],["莿桐鄉","647"],["西螺鎮","648"],["二崙鄉","649"],["北港鎮","651"],["水林鄉","652"],["口湖鄉","653"],["四湖鄉","654"],["元長鄉","655"]],"臺南市":[["中西區","700"],["東區","701"],["南區","702"],["北區","704"],["安平區","708"],["安南區","709"],["永康區","710"],["歸仁區","711"],["新化區","712"],["左鎮區","713"],["玉井區","714"],["楠西區","715"],["南化區","716"],["仁德區","717"],["關廟區","718"],["龍崎區","719"],["官田區","720"],["麻豆區","721"],["佳里區","722"],["西港區","723"],["七股區","724"],["將軍區","725"],["學甲區","726"],["北門區","727"],["新營區","730"],["後壁區","731"],["白河區","732"],["東山區","733"],["六甲區","734"],["下營區","735"],["柳營區","736"],["鹽水區","737"],["善化區","741"],["新市區","744"],["大內區","742"],["山上區","743"],["安定區","745"]],"高雄市":[["新興區","800"],["前金區","801"],["苓雅區","802"],["鹽埕區","803"],["鼓山區","804"],["旗津區","805"],["前鎮區","806"],["三民區","807"],["楠梓區","811"],["小港區","812"],["左營區","813"],["仁武區","814"],["大社區","815"],["東沙群島","817"],["南沙群島","819"],["岡山區","820"],["路竹區","821"],["阿蓮區","822"],["田寮區","823"],["燕巢區","824"],["橋頭區","825"],["梓官區","826"],["彌陀區","827"],["永安區","828"],["湖內區","829"],["鳳山區","830"],["大寮區","831"],["林園區","832"],["鳥松區","833"],["大樹區","840"],["旗山區","842"],["美濃區","843"],["六龜區","844"],["內門區","845"],["杉林區","846"],["甲仙區","847"],["桃源區","848"],["那瑪夏區","849"],["茂林區","851"],["茄萣區","852"]],"澎湖縣":[["馬公市","880"],["西嶼鄉","881"],["望安鄉","882"],["七美鄉","883"],["白沙鄉","884"],["湖西鄉","885"]],"金門縣":[["金沙鎮","890"],["金湖鎮","891"],["金寧鄉","892"],["金城鎮","893"],["烈嶼鄉","894"],["烏坵鄉","896"]],"屏東縣":[["屏東市","900"],["三地門鄉","901"],["霧臺鄉","902"],["瑪家鄉","903"],["九如鄉","904"],["里港鄉","905"],["高樹鄉","906"],["鹽埔鄉","907"],["長治鄉","908"],["麟洛鄉","909"],["竹田鄉","911"],["內埔鄉","912"],["萬丹鄉","913"],["潮州鎮","920"],["泰武鄉","921"],["來義鄉","922"],["萬巒鄉","923"],["崁頂鄉","924"],["新埤鄉","925"],["南州鄉","926"],["林邊鄉","927"],["東港鎮","928"],["琉球鄉","929"],["佳冬鄉","931"],["新園鄉","932"],["枋寮鄉","940"],["枋山鄉","941"],["春日鄉","942"],["獅子鄉","943"],["車城鄉","944"],["牡丹鄉","945"],["恆春鎮","946"],["滿州鄉","947"]],"臺東縣":[["臺東市","950"],["綠島鄉","951"],["蘭嶼鄉","952"],["延平鄉","953"],["卑南鄉","954"],["鹿野鄉","955"],["關山鎮","956"],["海端鄉","957"],["池上鄉","958"],["東河鄉","959"],["成功鎮","961"],["長濱鄉","962"],["太麻里鄉","963"],["金峰鄉","964"],["大武鄉","965"],["達仁鄉","966"]],"花蓮縣":[["花蓮市","970"],["新城鄉","971"],["秀林鄉","972"],["吉安鄉","973"],["壽豐鄉","974"],["鳳林鎮","975"],["光復鄉","976"],["豐濱鄉","977"],["瑞穗鄉","978"],["萬榮鄉","979"],["玉里鎮","981"],["卓溪鄉","982"],["富里鄉","983"]]};
 const FREE_CVS=1000; /* 商品小計滿千，超商取貨免運 */
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSd9ef5aIYYFSX_Ep3VI_OoOcug-R0FADtJUtC6mepOvHj9BqA/formResponse';
 const LINE='https://line.me/R/ti/p/@437yimwg';
@@ -339,8 +344,13 @@ function cartView(){
     <label class="f"><span>Email</span><input type="email" name="email" autocomplete="email"></label></fieldset>
    <fieldset><legend>寄送方式 <b class="req">*</b></legend>
     <div class="opts two">${Object.entries(SHIP).map(([k,v])=>`<label class="opt"><input type="radio" name="ship" value="${k}"><span>${k.replace('超商取貨',' 取貨')}<small>運費 ${money(v)}${k!=='宅配到府'?'・滿 NT$1,000 免運':''}</small></span></label>`).join('')}</div>
-    <label class="f" id="cvsf" hidden style="margin-top:14px"><span>取貨門市名稱＋店號 <b class="req">*</b></span><input type="text" name="cvs" placeholder="例：台北府前門市 123456"></label>
-    <label class="f" id="homef" hidden style="margin-top:14px"><span>收件地址（含郵遞區號） <b class="req">*</b></span><input type="text" name="addr" autocomplete="street-address"></label>
+    <div id="cvsf" hidden style="margin-top:14px"><span class="flab">取貨門市 <b class="req">*</b></span>
+     <div class="row2"><select name="cvsCity" aria-label="門市所在縣市" data-dist="cvsDist"><option value="">縣市</option>${Object.keys(ZIP).map(c=>`<option>${c}</option>`).join('')}</select><select name="cvsDist" aria-label="門市所在鄉鎮市區"><option value="">鄉鎮市區</option></select></div>
+     <input type="text" name="cvsName" placeholder="門市名稱（例：府前門市），知道店號也可以一起填" style="margin-top:10px">
+     <p class="hint">不確定門市名稱？<a id="storeLink" href="#" target="_blank" rel="noopener">開啟門市查詢</a>，找到後把門市名稱填在上面。</p></div>
+    <div id="homef" hidden style="margin-top:14px"><span class="flab">收件地址 <b class="req">*</b></span>
+     <div class="row3"><select name="hCity" aria-label="縣市" data-dist="hDist"><option value="">縣市</option>${Object.keys(ZIP).map(c=>`<option>${c}</option>`).join('')}</select><select name="hDist" aria-label="鄉鎮市區"><option value="">鄉鎮市區</option></select><input type="text" name="hZip" aria-label="郵遞區號" placeholder="郵遞區號" readonly tabindex="-1"></div>
+     <input type="text" name="hStreet" autocomplete="address-line1" placeholder="路名、巷弄、號、樓（例：中山路 100 號 3 樓）" style="margin-top:10px"></div>
     <label class="f" style="margin-top:14px"><span>收件人姓名與手機（與訂購人相同可留空）</span><input type="text" name="recv"></label>
     <p class="hint" style="margin-top:-6px">超商取貨請填證件上的真實姓名。</p></fieldset>
    <fieldset><legend>備註</legend><label class="f"><textarea name="note" aria-label="備註" placeholder="送禮對象、希望的感覺、特殊需求都可以寫下來"></textarea></label></fieldset>
@@ -357,7 +367,10 @@ function cartView(){
   V.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const it=cart[b.dataset.n];it.qty=Math.max(1,it.qty+ +b.dataset.d);save();draw()});
   V.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.rm,1);save();cart.length?draw():cartView()});
  };
- co.addEventListener('change',e=>{if(e.target.name==='ship'){const h=e.target.value==='宅配到府';document.getElementById('homef').hidden=!h;document.getElementById('cvsf').hidden=h;draw()}});
+ co.addEventListener('change',e=>{const n=e.target.name;
+  if(n==='ship'){const h=e.target.value==='宅配到府';document.getElementById('homef').hidden=!h;document.getElementById('cvsf').hidden=h;const m=STORE_MAP[e.target.value];if(m){const a=document.getElementById('storeLink');a.textContent='開啟'+m[0];a.href=m[1]}draw()}
+  if(e.target.dataset.dist){const ds=co.elements[e.target.dataset.dist];ds.innerHTML='<option value="">鄉鎮市區</option>'+(ZIP[e.target.value]||[]).map(([a,z])=>`<option value="${a}" data-zip="${z}">${a}</option>`).join('');if(n==='hCity')co.elements.hZip.value=''}
+  if(n==='hDist'){const o=e.target.selectedOptions[0];co.elements.hZip.value=o?.dataset.zip||''}});
  co.addEventListener('submit',e=>{e.preventDefault();submit(co)});
  draw();
 }
@@ -366,7 +379,8 @@ function submit(co){
  const v=n=>(co.elements[n]?.value||'').trim(),err=document.getElementById('cerr'),go=document.getElementById('go');
  const ship=co.querySelector('[name=ship]:checked'),miss=[];
  if(!v('name'))miss.push('姓名');if(!/^[0-9+\-\s]{8,}$/.test(v('phone')))miss.push('手機號碼');
- if(!ship)miss.push('寄送方式');else if(ship.value==='宅配到府'?!v('addr'):!v('cvs'))miss.push(ship.value==='宅配到府'?'收件地址':'取貨門市');
+ const cvsVal=()=>v('cvsCity')&&v('cvsDist')&&v('cvsName')?`${v('cvsCity')}${v('cvsDist')}｜${v('cvsName')}`:'',addrVal=()=>v('hCity')&&v('hDist')&&v('hStreet')?`${v('hZip')} ${v('hCity')}${v('hDist')}${v('hStreet')}`:'';
+ if(!ship)miss.push('寄送方式');else if(ship.value==='宅配到府'?!addrVal():!cvsVal())miss.push(ship.value==='宅配到府'?'收件地址（縣市、鄉鎮市區、路名門牌）':'取貨門市（縣市、鄉鎮市區、門市名稱）');
  if(!co.elements.ack.checked)miss.push('預購須知確認');
  if(miss.length){err.textContent='請完成：'+miss.join('、');return}
  const d=new Date(),no='SD'+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
@@ -375,7 +389,7 @@ function submit(co){
  const all=cart.map(i=>{const p=P(i.pid);return `${p.name}（${optText(p,i.o)}）× ${i.qty} = ${money(p.price(i.o)*i.qty)}`}).join('；');
  const fields=[['entry.891548940',v('name')],['entry.1078943896',v('phone')],['entry.1408569768',v('line')],['entry.2069560452',v('email')],
   ['entry.327077268',lines('photo')],['entry.1355443691',lines('plate')],['entry.1455624912',ship.value],
-  ['entry.2026426178',ship.value==='宅配到府'?'':v('cvs')],['entry.975403305',ship.value==='宅配到府'?v('addr'):''],['entry.452026216',v('recv')],
+  ['entry.2026426178',ship.value==='宅配到府'?'':cvsVal()],['entry.975403305',ship.value==='宅配到府'?addrVal():''],['entry.452026216',v('recv')],
   ['entry.574111295',`訂單編號 ${no}｜合計 ${money(total)}（含運費 ${money(fee)}）｜明細：${all}${v('note')?'｜備註：'+v('note'):''}`],
   ['entry.832316490','我已了解所有商品皆為預購，需等待 5–10 個工作天製作後寄出']];
  [...new Set(cart.map(i=>P(i.pid).form).filter(Boolean))].forEach(x=>fields.push(['entry.1855933915',x]));
@@ -412,7 +426,7 @@ function guide(){
  </ol>
  <div style="margin-top:40px">
   <details><summary>照片畫質不夠高可以嗎？</summary><p>手機拍的照片通常就夠用，人物輪廓清楚、不要太暗或太糊最好；若照片不適合，我們會在 LINE 上先跟你討論。</p></details>
-  <details><summary>運費多少？</summary><p>7-11、全家、萊爾富超商取貨 NT$60，商品滿 NT$1,000 超商取貨免運；宅配到府 NT$100。</p></details>
+  <details><summary>運費多少？</summary><p>7-11、全家超商取貨 NT$60，商品滿 NT$1,000 超商取貨免運；宅配到府 NT$100。</p></details>
   <details><summary>底座可以刻幾個字？</summary><p>目前只能刻英文字母與數字（含空格與符號）：大尺寸 20 字、中尺寸 15 字、小尺寸 10 字。這是保守估計，實際可刻幾字要看照片比例與底座大小。想多刻幾個字，請在結帳「備註」寫下完整想刻的字，再私訊 LINE@ 確認；能不能增加要依作品大小決定，無法保證一定可以。</p></details>
   <details><summary>付款方式？</summary><p>只接受全額轉帳，付款完成後才開始繪圖與製作。</p></details>
  </div></div></section>`;
