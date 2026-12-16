@@ -83,7 +83,10 @@ textarea{min-height:90px;resize:vertical}
 .qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--card)}
 .qty button{width:44px;height:44px;border:0;background:none;font-size:20px;color:var(--ink);cursor:pointer}.qty span{min-width:32px;text-align:center}
 .buy{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.buy .btn{flex:1 1 180px}
-.err{color:var(--terra);font-size:14px;margin-top:10px;min-height:1.4em}
+.err{color:#C8102E;font-size:14px;margin-top:10px;min-height:1.4em}
+.bad{border-color:#C8102E!important;background:#FFF6F6!important;box-shadow:0 0 0 1px #C8102E}
+.opts.bad{background:none!important;box-shadow:none;border-radius:12px;outline:1.5px solid #C8102E;outline-offset:4px}
+.ferr{color:#C8102E;font-size:13px;margin:6px 0 0;font-weight:500}
 .pre{margin-top:18px;font-size:14px;color:var(--soft);border-left:3px solid var(--terra);padding:6px 0 6px 12px}
 .scenes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
 .scene{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px}
@@ -284,6 +287,11 @@ function renderGrid(){
  document.getElementById('grid').innerHTML=PRODUCTS.map(p=>`<a class="pcard" href="#product-${p.id}"><div class="ph">${pic(p.cover||p.imgs[0],p.name,p)}</div><div class="tx"><p class="kick">${esc(p.kick||'')}</p><h3>${esc(p.name)}</h3><p>${esc(p.tagline||p.sum).replace(/\n/g,'<br>')}</p><div class="pf"><span class="price">${money(p.from)} 起</span><span class="go">選購 →</span></div></div></a>`).join('');
 }
 
+const BOX=el=>el.closest('.row2,.row3')||el;
+const flag=(el,msg)=>{if(!el)return;el.classList.add('bad');const b=BOX(el);let m=b.nextElementSibling;if(!(m&&m.classList.contains('ferr'))){m=document.createElement('p');m.className='ferr';b.after(m)}m.textContent='▲ '+msg};
+const unflagAll=r=>{r.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));r.querySelectorAll('.ferr').forEach(x=>x.remove())};
+const unflag=t=>{const el=t.closest('.opts')||t.closest('label.opt')||t;[t,el].forEach(x=>x.classList.remove('bad'));const b=BOX(el);if(!b.querySelector('.bad')&&!b.classList.contains('bad')){const m=b.nextElementSibling;if(m&&m.classList.contains('ferr'))m.remove()}};
+const goBad=r=>{const x=r.querySelector('.bad');if(x){x.scrollIntoView({block:'center',behavior:'smooth'});if(x.matches('input:not([readonly]),select'))setTimeout(()=>x.focus({preventScroll:true}),350)}};
 function product(p){
  const st={qty:1,o:{}};p.opts.forEach(x=>{if(x.t==='color')st.o[x.k]=x.c[0][0];if(x.t==='radio')st.o[x.k]=x.c[0].v;if(x.t==='number')st.o[x.k]=x.d});
  V.innerHTML=`<section class="band"><div class="wrap">
@@ -316,14 +324,14 @@ function product(p){
  const f=document.getElementById('pf'),live=document.getElementById('live');
  const read=()=>{p.opts.forEach(x=>{const el=x.t==='radio'||x.t==='color'?f.querySelector(`[name="${x.k}"]:checked`):f.elements[x.k];st.o[x.k]=el?(x.t==='number'?Math.max(x.min||1,parseInt(el.value,10)||x.d):el.value.trim()):''})};
  const upd=()=>{read();p.opts.forEach(x=>{if(!x.maxBy)return;const m=x.maxBy(st.o),el=f.elements[x.k];if(el){el.maxLength=m;const h=el.parentNode.querySelector('.hint');if(h)h.innerHTML=`只能刻英文字母與數字，這個尺寸最多 ${m} 字（含空格與符號），目前 ${el.value.length} 字。<br>▲字數是保守估計，實際可刻幾字要看照片比例與底座大小。想多刻幾個字，請在下方「備註」欄寫下完整想刻的字，再<a href="${LINE}" target="_blank" rel="noopener">私訊 LINE@</a> 確認，能否增加要依作品大小而定，無法保證。`}});if(p.preview)document.getElementById('main').innerHTML=p.preview(st.o);const u=p.price(st.o);live.innerHTML=`${p.orig?`<s class="was">原價 ${money(p.orig(st.o)*st.qty)}</s>特價 `:''}${money(u*st.qty)}<small>${st.qty>1?`${money(u)} × ${st.qty}`:''}${p.photo&&st.o.people>3?`（含加人 +${money((st.o.people-3)*50)}）`:''}</small>`};
- f.addEventListener('input',upd);f.addEventListener('change',upd);
+ f.addEventListener('input',e=>{unflag(e.target);upd()});f.addEventListener('change',e=>{unflag(e.target);upd()});
  f.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{st.qty=Math.max(1,st.qty+ +b.dataset.q);document.getElementById('q').textContent=st.qty;upd()});
  V.querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>{const m=document.getElementById('main');if(!m)return;m.innerHTML=pic(p.imgs[b.dataset.i],p.name);V.querySelectorAll('.thumbs button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
- const add=()=>{read();const e=document.getElementById('perr');e.textContent='';
-  for(const x of p.opts){if(x.req&&!st.o[x.k]){e.textContent=`請填寫${x.l}`;return false}
-   if(x.up&&st.o[x.k]){const s=st.o[x.k].toUpperCase(),L=(s.match(/[A-Z]/g)||[]).length,D=(s.match(/[0-9]/g)||[]).length;if(!/^[A-Z0-9-]+$/.test(s)||L>3||D>4){e.innerHTML=`車牌號碼最多 3 個英文字母＋4 個數字。想做更長的文字，請先<a href="${LINE}" target="_blank" rel="noopener">私訊 LINE@</a> 另外報價。`;return false}}
-   if(x.maxBy&&st.o[x.k]&&st.o[x.k].length>x.maxBy(st.o)){e.innerHTML=`這個尺寸最多刻 ${x.maxBy(st.o)} 字（含空格與符號）。想多刻幾個字，請先在這裡填前 ${x.maxBy(st.o)} 字，結帳時把完整想刻的字寫在「備註」，再<a href="${LINE}" target="_blank" rel="noopener">私訊 LINE@</a> 確認。`;return false}
-   if(x.en&&st.o[x.k]&&!/^[A-Za-z0-9 .,&'\/\-!?#+:]+$/.test(st.o[x.k])){e.textContent=`${x.l.replace(/（.*?）/,'')}只能使用英文字母與數字`;return false}}
+ const add=()=>{read();const e=document.getElementById('perr');e.textContent='';unflagAll(f);const bad=(x,m)=>{flag(f.elements[x.k],m);goBad(f);return false};
+  for(const x of p.opts){if(x.req&&!st.o[x.k]){e.textContent=`請填寫${x.l}`;return bad(x,`請填寫${x.l.replace(/（.*?）/,'')}`)}
+   if(x.up&&st.o[x.k]){const s=st.o[x.k].toUpperCase(),L=(s.match(/[A-Z]/g)||[]).length,D=(s.match(/[0-9]/g)||[]).length;if(!/^[A-Z0-9-]+$/.test(s)||L>3||D>4){e.innerHTML=`車牌號碼最多 3 個英文字母＋4 個數字。想做更長的文字，請先<a href="${LINE}" target="_blank" rel="noopener">私訊 LINE@</a> 另外報價。`;return bad(x,'車牌號碼最多 3 個英文字母＋4 個數字')}}
+   if(x.maxBy&&st.o[x.k]&&st.o[x.k].length>x.maxBy(st.o)){e.innerHTML=`這個尺寸最多刻 ${x.maxBy(st.o)} 字（含空格與符號）。想多刻幾個字，請先在這裡填前 ${x.maxBy(st.o)} 字，結帳時把完整想刻的字寫在「備註」，再<a href="${LINE}" target="_blank" rel="noopener">私訊 LINE@</a> 確認。`;return bad(x,`字數超過，這個尺寸最多 ${x.maxBy(st.o)} 字`)}
+   if(x.en&&st.o[x.k]&&!/^[A-Za-z0-9 .,&'\/\-!?#+:]+$/.test(st.o[x.k])){e.textContent=`${x.l.replace(/（.*?）/,'')}只能使用英文字母與數字`;return bad(x,'只能使用英文字母與數字')}}
   p.opts.forEach(x=>{if(x.up&&st.o[x.k])st.o[x.k]=st.o[x.k].toUpperCase()});cart.push({pid:p.id,o:{...st.o},qty:st.qty});save();return true};
  document.getElementById('add').onclick=()=>{if(add())toast(`已加入購物車　<a href="#cart">去結帳</a>`)};
  document.getElementById('now').onclick=()=>{if(add())location.hash='cart'};
@@ -367,7 +375,8 @@ function cartView(){
   V.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const it=cart[b.dataset.n];it.qty=Math.max(1,it.qty+ +b.dataset.d);save();draw()});
   V.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.rm,1);save();cart.length?draw():cartView()});
  };
- co.addEventListener('change',e=>{const n=e.target.name;
+ co.addEventListener('input',e=>unflag(e.target));
+ co.addEventListener('change',e=>{const n=e.target.name;unflag(e.target);if(n==='ship'){unflagAll(document.getElementById('cvsf'));unflagAll(document.getElementById('homef'))}
   if(n==='ship'){const h=e.target.value==='宅配到府';document.getElementById('homef').hidden=!h;document.getElementById('cvsf').hidden=h;const m=STORE_MAP[e.target.value];if(m){const a=document.getElementById('storeLink');a.textContent='開啟'+m[0];a.href=m[1]}draw()}
   if(e.target.dataset.dist){const ds=co.elements[e.target.dataset.dist];ds.innerHTML='<option value="">鄉鎮市區</option>'+(ZIP[e.target.value]||[]).map(([a,z])=>`<option value="${a}" data-zip="${z}">${a}</option>`).join('');if(n==='hCity')co.elements.hZip.value=''}
   if(n==='hDist'){const o=e.target.selectedOptions[0];co.elements.hZip.value=o?.dataset.zip||''}});
@@ -378,11 +387,15 @@ function cartView(){
 function submit(co){
  const v=n=>(co.elements[n]?.value||'').trim(),err=document.getElementById('cerr'),go=document.getElementById('go');
  const ship=co.querySelector('[name=ship]:checked'),miss=[];
- if(!v('name'))miss.push('姓名');if(!/^[0-9+\-\s]{8,}$/.test(v('phone')))miss.push('手機號碼');
+ unflagAll(co);const E=n=>co.elements[n],need=(n,m)=>{if(!v(n)){flag(E(n),m);return 1}return 0};
+ if(!v('name')){miss.push('姓名');flag(E('name'),'請填寫姓名')}
+ if(!/^[0-9+\-\s]{8,}$/.test(v('phone'))){miss.push('手機號碼');flag(E('phone'),v('phone')?'手機號碼格式不對，請再確認':'請填寫手機號碼')}
  const cvsVal=()=>v('cvsCity')&&v('cvsDist')&&v('cvsName')?`${v('cvsCity')}${v('cvsDist')}｜${v('cvsName')}`:'',addrVal=()=>v('hCity')&&v('hDist')&&v('hStreet')?`${v('hZip')} ${v('hCity')}${v('hDist')}${v('hStreet')}`:'';
- if(!ship)miss.push('寄送方式');else if(ship.value==='宅配到府'?!addrVal():!cvsVal())miss.push(ship.value==='宅配到府'?'收件地址（縣市、鄉鎮市區、路名門牌）':'取貨門市（縣市、鄉鎮市區、門市名稱）');
- if(!co.elements.ack.checked)miss.push('預購須知確認');
- if(miss.length){err.textContent='請完成：'+miss.join('、');return}
+ if(!ship){miss.push('寄送方式');flag(co.querySelector('.opts'),'請選擇寄送方式')}
+ else if(ship.value==='宅配到府'){if(!addrVal()){miss.push('收件地址');const a=!v('hCity')||!v('hDist');if(a){if(!v('hCity'))E('hCity').classList.add('bad');if(!v('hDist'))E('hDist').classList.add('bad');flag(E(v('hCity')?'hDist':'hCity'),'請選擇縣市和鄉鎮市區')}need('hStreet','請填寫路名、巷弄、門牌號碼')}}
+ else if(!cvsVal()){miss.push('取貨門市');if(!v('cvsCity')||!v('cvsDist')){if(!v('cvsCity'))E('cvsCity').classList.add('bad');if(!v('cvsDist'))E('cvsDist').classList.add('bad');flag(E(v('cvsCity')?'cvsDist':'cvsCity'),'請選擇門市所在的縣市和鄉鎮市區')}need('cvsName','請填寫取貨門市名稱')}
+ if(!E('ack').checked){miss.push('預購須知確認');flag(E('ack').closest('label'),'請勾選確認預購須知')}
+ if(miss.length){err.textContent='還有欄位沒填完整（上方紅框處）：'+miss.join('、');goBad(co);return}
  const d=new Date(),no='SD'+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
  const fee=shipFee(ship.value),total=cartTotal()+fee;
  const lines=pid=>cart.filter(i=>i.pid===pid).map(i=>{const p=P(i.pid);return `${optText(p,i.o)}｜數量 ${i.qty}｜${money(p.price(i.o)*i.qty)}`}).join('\n');
